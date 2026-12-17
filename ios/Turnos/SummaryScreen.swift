@@ -12,6 +12,8 @@ struct SummaryScreen: View {
         NavigationStack {
             List {
                 Section {
+                    BrandHeader()
+                        .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
                     MonthHeader()
                     Text("Del \(ta.d) de \(Day.months[ta.m - 1]) al \(tb.d) de \(Day.months[tb.m - 1]) de \(String(tb.y))")
                         .font(.subheadline).foregroundStyle(.secondary)

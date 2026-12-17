@@ -246,7 +246,7 @@ final class Store: ObservableObject {
     /// Informe de horas extra con motivo y justificación, listo para enviar.
     func report(_ a: Int, _ b: Int) -> String {
         let xs = extras(a, b)
-        var s = "INFORME DE HORAS EXTRA\nPeríodo: \(Day.key(a)) al \(Day.key(b))\n\n"
+        var s = "EFE Trenes de Chile · Tráfico Alameda\nINFORME DE HORAS EXTRA\nPeríodo: \(Day.key(a)) al \(Day.key(b))\n\n"
         if xs.isEmpty { return s + "Sin horas extra registradas.\n" }
         var total = 0
         for e in xs {

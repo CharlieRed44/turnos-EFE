@@ -12,6 +12,7 @@ struct CalendarScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    BrandHeader()
                     TodayCard()
                     if store.data.cfg.start == nil {
                         Text("Ve a Ajustes e indica la fecha de tu primer turno de Día de un ciclo para que el calendario calce con tu rotación.")
