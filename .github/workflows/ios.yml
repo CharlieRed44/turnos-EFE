@@ -1,0 +1,37 @@
+name: Compilar IPA iOS (sin firma, para ESign)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Generar proyecto Xcode
+        run: cd ios && xcodegen generate
+
+      - name: Compilar sin firma
+        run: |
+          cd ios
+          xcodebuild -project TurnosEFE.xcodeproj -scheme Turnos -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Empaquetar Turnos.ipa
+        run: |
+          cd ios
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Turnos.app Payload/
+          zip -qry Turnos-sin-firma.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Turnos-IPA-sin-firma
+          path: ios/Turnos-sin-firma.ipa

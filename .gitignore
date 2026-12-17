@@ -1,0 +1,6 @@
+ios/build/
+ios/TurnosEFE.xcodeproj/
+android/.gradle/
+android/app/build/
+android/build/
+.DS_Store
