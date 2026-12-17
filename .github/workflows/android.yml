@@ -25,7 +25,20 @@ jobs:
       - name: Copiar la app web dentro del APK
         run: cp web/index.html android/app/src/main/assets/index.html
 
+      - name: Preparar llave de firma fija
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/app/turnos.keystore
+            echo "Firmando con la llave fija"
+          else
+            echo "::warning::Falta el secreto ANDROID_KEYSTORE_B64: se firma con una llave de prueba"
+          fi
+
       - name: Compilar
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: gradle -p android assembleRelease
 
       - name: Renombrar

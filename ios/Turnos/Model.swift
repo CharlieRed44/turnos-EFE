@@ -124,6 +124,8 @@ struct Config: Codable, Equatable {
     var corte = 1                  // día de corte del período
     var fx: [CustomHoliday] = []   // feriados propios
     var fq: [String] = []          // feriados quitados
+    var name: String? = nil        // nombre de quien usa la app
+    var ob: Bool? = nil            // bienvenida completada
 }
 
 let extraReasons = ["Llamado de emergencia", "Cobertura de turno", "Falla o contingencia en el SEP",

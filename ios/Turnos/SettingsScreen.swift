@@ -12,6 +12,15 @@ struct SettingsScreen: View {
         NavigationStack {
             Form {
                 Section {
+                    TextField("Tu nombre", text: Binding(
+                        get: { store.data.cfg.name ?? "" },
+                        set: { store.data.cfg.name = String($0.prefix(60)) }))
+                        .textContentType(.name)
+                } header: { Text("Usuario") } footer: {
+                    Text("Aparece en el título y en el informe de horas extra.")
+                }
+
+                Section {
                     DatePicker("1.er turno de Día", selection: Binding(
                         get: { Day.date(store.data.cfg.start ?? Day.today) },
                         set: { store.data.cfg.start = Day.from(date: $0) }), displayedComponents: .date)

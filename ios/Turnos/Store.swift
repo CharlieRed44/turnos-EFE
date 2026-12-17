@@ -53,6 +53,10 @@ final class Store: ObservableObject {
 
     // MARK: Turnos
 
+    var firstName: String {
+        (data.cfg.name ?? "").split(separator: " ").first.map(String.init) ?? ""
+    }
+
     var startIndex: Int { data.cfg.start ?? Day.today }
 
     func cyc(_ i: Int) -> Code {
@@ -246,7 +250,8 @@ final class Store: ObservableObject {
     /// Informe de horas extra con motivo y justificación, listo para enviar.
     func report(_ a: Int, _ b: Int) -> String {
         let xs = extras(a, b)
-        var s = "EFE Trenes de Chile · Tráfico Alameda\nINFORME DE HORAS EXTRA\nPeríodo: \(Day.key(a)) al \(Day.key(b))\n\n"
+        let nm = (data.cfg.name ?? "").trimmingCharacters(in: .whitespaces)
+        var s = "EFE Trenes de Chile · Tráfico Alameda\nINFORME DE HORAS EXTRA\n" + (nm.isEmpty ? "" : "Trabajador: \(nm)\n") + "Período: \(Day.key(a)) al \(Day.key(b))\n\n"
         if xs.isEmpty { return s + "Sin horas extra registradas.\n" }
         var total = 0
         for e in xs {

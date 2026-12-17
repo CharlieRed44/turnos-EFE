@@ -29,7 +29,7 @@ struct CalendarScreen: View {
                 }
                 .padding()
             }
-            .navigationTitle("Mis turnos")
+            .navigationTitle(store.firstName.isEmpty ? "Mis turnos" : "Turnos de \(store.firstName)")
             .sheet(item: $sel) { d in DaySheet(day: d.id) }
         }
     }

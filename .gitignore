@@ -4,3 +4,5 @@ android/.gradle/
 android/app/build/
 android/build/
 .DS_Store
+android/app/turnos.keystore
+*.keystore
